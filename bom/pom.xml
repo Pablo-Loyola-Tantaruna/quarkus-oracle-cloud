@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.quarkiverse.oraclecloud</groupId>
+        <artifactId>quarkus-oracle-cloud-parent</artifactId>
+        <version>999-SNAPSHOT</version>
+    </parent>
+    <artifactId>quarkus-oracle-cloud-bom</artifactId>
+    <packaging>pom</packaging>
+    <name>Quarkus Oracle Cloud - BOM</name>
+    <description>The versions of the extensions and of the OCI Java SDK that they use</description>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.oracle.oci.sdk</groupId>
+                <artifactId>oci-java-sdk-bom</artifactId>
+                <version>${oci-sdk.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-http-client-vertx</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-http-client-vertx-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-common-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-object-storage</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-object-storage-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-secrets</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-secrets-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

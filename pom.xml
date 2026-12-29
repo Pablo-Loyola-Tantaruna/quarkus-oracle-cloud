@@ -22,9 +22,11 @@
     </scm>
 
     <modules>
+        <module>bom</module>
         <module>http-client-vertx</module>
         <module>common</module>
         <module>object-storage</module>
+        <module>secrets</module>
     </modules>
 
     <properties>
@@ -74,6 +76,11 @@
             <dependency>
                 <groupId>io.quarkiverse.oraclecloud</groupId>
                 <artifactId>quarkus-oracle-cloud-object-storage</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-secrets</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
