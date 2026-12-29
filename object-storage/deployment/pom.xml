@@ -5,7 +5,7 @@
     <parent>
         <groupId>io.quarkiverse.oraclecloud</groupId>
         <artifactId>quarkus-oracle-cloud-object-storage-parent</artifactId>
-        <version>0.1.0</version>
+        <version>999-SNAPSHOT</version>
     </parent>
     <artifactId>quarkus-oracle-cloud-object-storage-deployment</artifactId>
     <name>Quarkus Oracle Cloud - Object Storage - Deployment</name>
