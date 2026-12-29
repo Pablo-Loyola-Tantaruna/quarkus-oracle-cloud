@@ -23,11 +23,14 @@
 
     <modules>
         <module>http-client-vertx</module>
+        <module>common</module>
+        <module>object-storage</module>
     </modules>
 
     <properties>
         <quarkus.version>4.0.2.1</quarkus.version>
         <oci-sdk.version>3.105.1</oci-sdk.version>
+        <testcontainers-floci.version>2.19.0</testcontainers-floci.version>
         <assertj.version>3.27.7</assertj.version>
         <test.argLine>-Xmx512m</test.argLine>
     </properties>
@@ -52,6 +55,31 @@
                 <groupId>io.quarkiverse.oraclecloud</groupId>
                 <artifactId>quarkus-oracle-cloud-http-client-vertx</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-http-client-vertx-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-common-deployment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-object-storage</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.floci</groupId>
+                <artifactId>testcontainers-floci-oci</artifactId>
+                <version>${testcontainers-floci.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.assertj</groupId>
@@ -85,6 +113,12 @@
                         <argLine>${test.argLine}</argLine>
                     </configuration>
                 </plugin>
+                <plugin>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <configuration>
+                        <argLine>${test.argLine}</argLine>
+                    </configuration>
+                </plugin>
             </plugins>
         </pluginManagement>
     </build>
@@ -100,6 +134,18 @@
             </activation>
             <modules>
                 <module>docs</module>
+            </modules>
+        </profile>
+        <profile>
+            <id>it</id>
+            <activation>
+                <property>
+                    <name>performRelease</name>
+                    <value>!true</value>
+                </property>
+            </activation>
+            <modules>
+                <module>integration-tests</module>
             </modules>
         </profile>
     </profiles>

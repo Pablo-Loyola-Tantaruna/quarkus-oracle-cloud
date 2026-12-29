@@ -1,0 +1,14 @@
+name: Oracle Cloud Object Storage
+description: "Use Object Storage of Oracle Cloud Infrastructure (OCI)"
+metadata:
+  short-name: "oracle-cloud-object-storage"
+  keywords:
+    - oracle-cloud
+    - oci
+    - object-storage
+  guide: https://docs.quarkiverse.io/quarkus-oracle-cloud/dev/object-storage.html
+  categories:
+    - "cloud"
+  status: "experimental"
+  config:
+    - "quarkus.oracle-cloud."

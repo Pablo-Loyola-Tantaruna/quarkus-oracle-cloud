@@ -1,0 +1,33 @@
+= Object Storage
+
+include::./includes/attributes.adoc[]
+
+Add the extension to the application:
+
+[source,xml,subs=attributes+]
+----
+<dependency>
+    <groupId>io.quarkiverse.oraclecloud</groupId>
+    <artifactId>quarkus-oracle-cloud-object-storage</artifactId>
+    <version>{project-version}</version>
+</dependency>
+----
+
+Then inject the client of the SDK:
+
+[source,java]
+----
+@Inject
+ObjectStorageClient client;
+----
+
+In dev mode and in tests it is connected to an emulator, see xref:index.adoc#dev-services[Dev Services]. For OCI, set the
+xref:index.adoc#authentication[region and the authentication].
+
+* `quarkus.oracle-cloud.object-storage.endpoint-override` replaces the URL of the region.
+* `quarkus.oracle-cloud.object-storage.enabled=false`, read at build time, turns the extension off.
+
+[[configuration]]
+== Configuration
+
+include::includes/quarkus-oracle-cloud-object-storage.adoc[leveloffset=+1, opts=optional]

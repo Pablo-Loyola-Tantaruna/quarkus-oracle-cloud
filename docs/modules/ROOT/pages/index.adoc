@@ -5,14 +5,59 @@ include::./includes/attributes.adoc[]
 Use the services of Oracle Cloud Infrastructure (OCI) in Quarkus applications, with the
 https://github.com/oracle/oci-java-sdk[OCI Java SDK].
 
-The project is experimental and has no extension yet. It needs Quarkus 4 and Java 21 or later.
+The extension is experimental. It needs Quarkus 4 and Java 21 or later.
+
+* xref:object-storage.adoc[Object Storage] is the first service.
+
+[[authentication]]
+== Region and authentication
+
+[source,properties]
+----
+quarkus.oracle-cloud.region=us-ashburn-1
+quarkus.oracle-cloud.auth.type=api-key
+quarkus.oracle-cloud.auth.api-key.tenant-id=ocid1.tenancy.oc1..example
+quarkus.oracle-cloud.auth.api-key.user-id=ocid1.user.oc1..example
+quarkus.oracle-cloud.auth.api-key.fingerprint=00:11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff
+quarkus.oracle-cloud.auth.api-key.private-key-file=/path/to/key.pem
+----
+
+[cols="1,2"]
+|===
+|`quarkus.oracle-cloud.auth.type` |Credentials
+
+|`config-file`
+|`~/.oci/config`, or the file and profile in `auth.config-file.path` and `auth.config-file.profile`
+
+|`api-key`
+|An API key in the `auth.api-key` properties. The private key is a file, or its content in `auth.api-key.private-key`. It must
+not be encrypted
+
+|`instance-principal`, `resource-principal`
+|The compute instance or resource the application runs on. Not tested yet
+|===
+
+The type has no default, so an application only uses the `~/.oci/config` of the machine when it is told to. An application
+that injects a client does not start when a setting is missing, and the message names the property. A client behind an
+`Instance` is only checked when it is used.
+
+An application can also have its own bean of the type `BasicAuthenticationDetailsProvider`, which is then used instead.
+
+[[dev-services]]
+== Dev Services
+
+In dev mode and in tests, the https://github.com/floci-io/floci-oci[Floci OCI] emulator starts in a container when neither
+an endpoint nor any `quarkus.oracle-cloud.auth` property is set. The client then uses it with a key generated for the
+container, so no OCI account is needed. Setting one of these properties, for example `auth.type`, turns it off.
+
+The emulator warns that some services need a Docker socket. Object Storage does not, and the socket is not mounted.
 
 [[http-client]]
 == The HTTP client
 
 The HTTP clients that come with the SDK are based on Jersey, which conflicts with the REST client of Quarkus. The extension
-`quarkus-oracle-cloud-http-client-vertx` sends the requests with the Vert.x instance of the application, so Jersey, HK2 and
-Apache HttpClient 4 are not needed. The SDK finds it by itself.
+sends the requests with the Vert.x instance of the application, so Jersey, HK2 and Apache HttpClient 4 are not needed. This
+also works for a client of the SDK that the application builds itself.
 
 * A blocking client cannot be called on an event loop thread. It fails with a message instead of blocking the thread.
 * Request and response bodies are streamed. The SDK itself still buffers a request body in memory when a retry is
@@ -20,6 +65,43 @@ configured, which is the default, and the stream is neither a `FileInputStream` 
 `RetryConfiguration.NO_RETRY_CONFIGURATION` in the request to avoid it.
 * A client has up to 50 connections, or `maxAsyncThreads` of its `ClientConfiguration`. A response whose stream is still open
 keeps one. The connection timeout includes the wait for a free connection.
-* For the TLS options of Vert.x, such as client certificates, give the builder of the client a
-`new VertxHttpProvider(vertx, options -> ...)`. The `KEY_STORE`, `SSL_CONTEXT` and `HOSTNAME_VERIFIER` properties of the SDK
-are not supported, and setting one of them fails.
+* The `KEY_STORE`, `SSL_CONTEXT` and `HOSTNAME_VERIFIER` properties of the SDK are not supported, and setting one of them
+fails. Use a TLS configuration instead.
+
+[[tls-and-proxy]]
+=== TLS and proxy
+
+The clients that the application injects use the TLS and proxy configurations of Quarkus:
+
+[source,properties]
+----
+quarkus.oracle-cloud.tls-configuration-name=company
+quarkus.tls.company.trust-store.pem.certs=/path/to/ca.crt
+
+quarkus.oracle-cloud.proxy-configuration-name=company
+quarkus.proxy.company.host=proxy.example.com
+quarkus.proxy.company.port=3128
+----
+
+Without `proxy-configuration-name` they use the default proxy, `quarkus.proxy.host`, if there is one.
+
+These settings are in a bean of the type `com.oracle.bmc.http.client.HttpProvider`. Give it to the builder of a client that
+the application builds itself, or replace it with another bean, for example to set other options of Vert.x with
+`new VertxHttpProvider(vertx, options -> ...)`. The requests that get the credentials of an instance or resource principal do
+not use them.
+
+== Not supported yet
+
+* Services other than Object Storage, and an injectable asynchronous client
+* Encrypted private keys
+* Native executables
+* Dev Services that applications share, or with a fixed port
+
+The extension is tested with the emulator and not with OCI itself.
+
+[[configuration]]
+== Configuration
+
+These properties are for all the services.
+
+include::includes/quarkus-oracle-cloud.adoc[leveloffset=+1, opts=optional]

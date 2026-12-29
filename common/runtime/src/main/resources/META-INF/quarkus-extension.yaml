@@ -1,0 +1,12 @@
+name: Oracle Cloud Common
+description: "What the Oracle Cloud Infrastructure (OCI) extensions have in common: the region, the authentication and the Dev Services"
+metadata:
+  keywords:
+    - oracle-cloud
+    - oci
+  categories:
+    - "cloud"
+  status: "experimental"
+  unlisted: true
+  config:
+    - "quarkus.oracle-cloud."
