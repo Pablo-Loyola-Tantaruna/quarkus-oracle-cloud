@@ -2,8 +2,8 @@
 
 Use the services of Oracle Cloud Infrastructure (OCI) in Quarkus applications, with the OCI Java SDK.
 
-The project is experimental and nothing is released yet. The code builds with Quarkus 3.40 and 4, but these have different
-versions of Vert.x, so each of them needs its own release.
+The project is experimental and nothing is released yet. It needs Quarkus 4 and Java 21
+or later.
 
 ## Build
 
@@ -11,11 +11,7 @@ versions of Vert.x, so each of them needs its own release.
 mvn install
 ```
 
-It needs Java 21 or later and Maven. The build uses Quarkus 3.40. To build with Quarkus 4:
-
-```shell
-mvn verify -Dquarkus.version=4.0.2.1
-```
+It needs Java 21 or later and Maven.
 
 ## License
 

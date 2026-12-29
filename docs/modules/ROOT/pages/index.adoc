@@ -5,4 +5,4 @@ include::./includes/attributes.adoc[]
 Use the services of Oracle Cloud Infrastructure (OCI) in Quarkus applications, with the
 https://github.com/oracle/oci-java-sdk[OCI Java SDK].
 
-The project is experimental and has no extension yet. It needs Java 21 or later and is built for Quarkus 3.40.
+The project is experimental and has no extension yet. It needs Quarkus 4 and Java 21 or later.

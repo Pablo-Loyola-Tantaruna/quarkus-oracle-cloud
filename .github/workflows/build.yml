@@ -36,12 +36,8 @@ defaults:
 
 jobs:
   build:
-    name: Build on Quarkus ${{ matrix.quarkus }}
+    name: Build
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        quarkus: ["3.40.2.1", "4.0.2.1"]
     steps:
       - uses: actions/checkout@v7
       - name: Set up JDK 21
@@ -52,7 +48,7 @@ jobs:
           cache: 'maven'
 
       - name: Build with Maven
-        run: mvn -B clean install -Dno-format -Dquarkus.version=${{ matrix.quarkus }}
+        run: mvn -B clean install -Dno-format
 
       - name: Fail if there are uncommitted changes
         run: |
