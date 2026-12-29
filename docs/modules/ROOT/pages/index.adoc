@@ -27,7 +27,8 @@ quarkus.oracle-cloud.auth.api-key.private-key-file=/path/to/key.pem
 |`quarkus.oracle-cloud.auth.type` |Credentials
 
 |`config-file`
-|`~/.oci/config`, or the file and profile in `auth.config-file.path` and `auth.config-file.profile`
+|`~/.oci/config`, or the file and profile in `auth.config-file.path` and `auth.config-file.profile`. The private key can be
+encrypted, with its passphrase as `pass_phrase` in the profile
 
 |`api-key`
 |An API key in the `auth.api-key` properties. The private key is a file, or its content in `auth.api-key.private-key`. It must
@@ -48,7 +49,23 @@ An application can also have its own bean of the type `BasicAuthenticationDetail
 
 In dev mode and in tests, the https://github.com/floci-io/floci-oci[Floci OCI] emulator starts in a container when neither
 an endpoint nor any `quarkus.oracle-cloud.auth` property is set. The client then uses it with a key generated for the
-container, so no OCI account is needed. Setting one of these properties, for example `auth.type`, turns it off.
+container, so no OCI account is needed. Setting one of these properties, for example `auth.type`, turns it off without a
+message. Give the settings for OCI the prefix `%prod.` to keep it in dev mode and in tests:
+
+[source,properties]
+----
+%prod.quarkus.oracle-cloud.region=us-ashburn-1
+%prod.quarkus.oracle-cloud.auth.type=instance-principal
+----
+
+A new bucket needs a compartment. The root compartment of the emulator is its tenancy, which Dev Services put in
+`quarkus.oracle-cloud.auth.api-key.tenant-id`. An application can refer to it in a property of its own:
+
+[source,properties]
+----
+compartment-id=${quarkus.oracle-cloud.auth.api-key.tenant-id}
+%prod.compartment-id=ocid1.compartment.oc1..example
+----
 
 The emulator warns that some services need a Docker socket. Object Storage does not, and the socket is not mounted.
 
@@ -57,7 +74,7 @@ The emulator warns that some services need a Docker socket. Object Storage does 
 
 The HTTP clients that come with the SDK are based on Jersey, which conflicts with the REST client of Quarkus. The extension
 sends the requests with the Vert.x instance of the application, so Jersey, HK2 and Apache HttpClient 4 are not needed. This
-also works for a client of the SDK that the application builds itself.
+also works for a client of the SDK that the application builds itself, see <<other-services>>.
 
 * A blocking client cannot be called on an event loop thread. It fails with a message instead of blocking the thread.
 * Request and response bodies are streamed. The SDK itself still buffers a request body in memory when a retry is
@@ -90,11 +107,40 @@ the application builds itself, or replace it with another bean, for example to s
 `new VertxHttpProvider(vertx, options -> ...)`. The requests that get the credentials of an instance or resource principal do
 not use them.
 
+[[other-services]]
+== Other services of OCI
+
+A service without an extension can be used with the client of the SDK. This one reads secrets, and needs the dependency
+`com.oracle.oci.sdk:oci-java-sdk-secrets` in the version of the SDK that the extension uses:
+
+[source,java]
+----
+@Singleton
+public class SecretsProducer {
+
+    @Produces
+    @Singleton
+    SecretsClient client(BasicAuthenticationDetailsProvider authentication, HttpProvider httpProvider,
+            @ConfigProperty(name = "quarkus.oracle-cloud.region") String region) {
+        SecretsClient client = SecretsClient.builder().httpProvider(httpProvider).build(authentication);
+        client.setRegion(region);
+        return client;
+    }
+
+    void close(@Disposes SecretsClient client) {
+        client.close();
+    }
+}
+----
+
+It uses the region, authentication, TLS and proxy of the extension. The emulator only starts for a service with an
+extension, and only the clients of those are connected to it.
+
 == Not supported yet
 
-* Services other than Object Storage, and an injectable asynchronous client
-* Encrypted private keys
-* Native executables
+* Injectable clients for services other than Object Storage, and injectable asynchronous clients
+* Encrypted private keys with the `api-key` authentication
+* Native executables. The build fails, because the SDK leaves out a part of Jackson 2 that GraalVM looks for
 * Dev Services that applications share, or with a fixed port
 
 The extension is tested with the emulator and not with OCI itself.

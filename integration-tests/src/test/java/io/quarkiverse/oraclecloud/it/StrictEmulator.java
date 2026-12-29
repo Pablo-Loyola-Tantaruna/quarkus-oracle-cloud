@@ -29,6 +29,7 @@ public class StrictEmulator implements QuarkusTestResourceLifecycleManager {
         OciConfigProfile profile = container.getConfigProfile();
         container.withCopyFileToContainer(MountableFile.forHostPath(profile.getKeyFile(), 0644), KEY).start();
         return Map.of(
+                "compartment-id", profile.getTenancy(),
                 "quarkus.oracle-cloud.object-storage.endpoint-override", container.getEndpoint(),
                 "quarkus.oracle-cloud.auth.type", "config-file",
                 "quarkus.oracle-cloud.auth.config-file.path", profile.writeConfigFile().toString());
