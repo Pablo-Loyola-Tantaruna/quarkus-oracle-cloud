@@ -21,8 +21,15 @@
         <tag>HEAD</tag>
     </scm>
 
+    <modules>
+        <module>http-client-vertx</module>
+    </modules>
+
     <properties>
         <quarkus.version>4.0.2.1</quarkus.version>
+        <oci-sdk.version>3.105.1</oci-sdk.version>
+        <assertj.version>3.27.7</assertj.version>
+        <test.argLine>-Xmx512m</test.argLine>
     </properties>
 
     <dependencyManagement>
@@ -33,6 +40,23 @@
                 <version>${quarkus.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.oracle.oci.sdk</groupId>
+                <artifactId>oci-java-sdk-bom</artifactId>
+                <version>${oci-sdk.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-http-client-vertx</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.assertj</groupId>
+                <artifactId>assertj-core</artifactId>
+                <version>${assertj.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -49,6 +73,17 @@
                     <groupId>io.quarkus</groupId>
                     <artifactId>quarkus-config-doc-maven-plugin</artifactId>
                     <version>${quarkus.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>io.quarkus</groupId>
+                    <artifactId>quarkus-extension-maven-plugin</artifactId>
+                    <version>${quarkus.version}</version>
+                </plugin>
+                <plugin>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration>
+                        <argLine>${test.argLine}</argLine>
+                    </configuration>
                 </plugin>
             </plugins>
         </pluginManagement>

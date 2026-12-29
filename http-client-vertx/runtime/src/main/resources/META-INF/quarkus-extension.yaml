@@ -1,0 +1,10 @@
+name: Oracle Cloud HTTP client
+description: "Sends the requests of the OCI Java SDK with the HTTP client of Vert.x"
+metadata:
+  keywords:
+    - oracle-cloud
+    - oci
+  categories:
+    - "cloud"
+  status: "experimental"
+  unlisted: true
