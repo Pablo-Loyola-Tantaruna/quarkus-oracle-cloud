@@ -1,5 +1,7 @@
 # Quarkus Oracle Cloud
 
+[![Version](https://img.shields.io/maven-central/v/io.quarkiverse.oraclecloud/quarkus-oracle-cloud-object-storage?logo=apache-maven&style=flat-square)](https://central.sonatype.com/artifact/io.quarkiverse.oraclecloud/quarkus-oracle-cloud-object-storage)
+
 Use the services of Oracle Cloud Infrastructure (OCI) in Quarkus applications, with the OCI Java SDK.
 
 The application injects the client of the SDK, and an emulator starts in dev mode and in tests, so no OCI account is needed
@@ -13,8 +15,7 @@ client of Quarkus.
 | Queue | `quarkus-oracle-cloud-queue` |
 | Notifications | `quarkus-oracle-cloud-notifications` |
 
-The extension is experimental and nothing is released yet. It needs Quarkus 4 and Java 21
-or later.
+The extension is experimental. It needs Quarkus 4 and Java 21 or later.
 
 ## Usage
 
