@@ -24,6 +24,32 @@ ObjectStorageClient client;
 In dev mode and in tests it is connected to an emulator, see xref:index.adoc#dev-services[Dev Services]. For OCI, set the
 xref:index.adoc#authentication[region and the authentication].
 
+Every request needs the namespace of the tenancy, which the service tells:
+
+[source,java]
+----
+String namespace = client.getNamespace(GetNamespaceRequest.builder().build()).getValue();
+
+client.createBucket(CreateBucketRequest.builder()
+        .namespaceName(namespace)
+        .createBucketDetails(CreateBucketDetails.builder().name("greetings").compartmentId(compartment).build())
+        .build());
+
+byte[] content = "Hello".getBytes(StandardCharsets.UTF_8);
+client.putObject(PutObjectRequest.builder()
+        .namespaceName(namespace).bucketName("greetings").objectName("hello.txt")
+        .contentLength((long) content.length).putObjectBody(new ByteArrayInputStream(content))
+        .build());
+
+try (InputStream body = client.getObject(GetObjectRequest.builder()
+        .namespaceName(namespace).bucketName("greetings").objectName("hello.txt")
+        .build()).getInputStream()) {
+    return new String(body.readAllBytes(), StandardCharsets.UTF_8);
+}
+----
+
+xref:index.adoc#dev-services[Dev Services] also explains which compartment the emulator has.
+
 * `quarkus.oracle-cloud.object-storage.endpoint-override` replaces the URL of the region.
 * `quarkus.oracle-cloud.object-storage.enabled=false`, read at build time, turns the extension off.
 
