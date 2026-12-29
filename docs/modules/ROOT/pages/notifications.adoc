@@ -1,0 +1,41 @@
+= Notifications
+
+include::./includes/attributes.adoc[]
+
+Add the extension to the application:
+
+[source,xml,subs=attributes+]
+----
+<dependency>
+    <groupId>io.quarkiverse.oraclecloud</groupId>
+    <artifactId>quarkus-oracle-cloud-notifications</artifactId>
+    <version>{project-version}</version>
+</dependency>
+----
+
+Then inject the client of the SDK that publishes messages, which OCI delivers to the subscriptions of the topic:
+
+[source,java]
+----
+@Inject
+NotificationDataPlaneClient client;
+
+void publish(String topicId, String title, String body) {
+    client.publishMessage(PublishMessageRequest.builder().topicId(topicId)
+            .messageDetails(MessageDetails.builder().title(title).body(body).build())
+            .build());
+}
+----
+
+The same client manages the subscriptions. To create, change and delete topics, inject `NotificationControlPlaneClient`.
+
+In dev mode and in tests both are connected to an emulator, see xref:index.adoc#dev-services[Dev Services], which has no
+topics at first. For OCI, set the xref:index.adoc#authentication[region and the authentication].
+
+* `quarkus.oracle-cloud.notifications.endpoint-override` replaces the URL of the region, for both clients.
+* `quarkus.oracle-cloud.notifications.enabled=false`, read at build time, turns the extension off.
+
+[[configuration]]
+== Configuration
+
+include::includes/quarkus-oracle-cloud-notifications.adoc[leveloffset=+1, opts=optional]
