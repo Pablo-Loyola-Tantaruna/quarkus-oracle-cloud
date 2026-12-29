@@ -2,3 +2,4 @@
 * xref:object-storage.adoc[Object Storage]
 * xref:secrets.adoc[Vault Secrets]
 * xref:queue.adoc[Queue]
+* xref:notifications.adoc[Notifications]

@@ -28,6 +28,7 @@
         <module>object-storage</module>
         <module>secrets</module>
         <module>queue</module>
+        <module>notifications</module>
     </modules>
 
     <properties>
@@ -87,6 +88,11 @@
             <dependency>
                 <groupId>io.quarkiverse.oraclecloud</groupId>
                 <artifactId>quarkus-oracle-cloud-queue</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkiverse.oraclecloud</groupId>
+                <artifactId>quarkus-oracle-cloud-notifications</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

@@ -10,6 +10,7 @@ The extension is experimental. It needs Quarkus 4 and Java 21 or later.
 * xref:object-storage.adoc[Object Storage]
 * xref:secrets.adoc[Vault Secrets], also for the password of a datasource
 * xref:queue.adoc[Queue]
+* xref:notifications.adoc[Notifications]
 
 An application that uses more than one of them can import the BOM, which has the versions of the extensions and of the OCI
 Java SDK:

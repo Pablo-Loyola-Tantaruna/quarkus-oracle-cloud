@@ -1,0 +1,16 @@
+name: Oracle Cloud Notifications
+description: "Publish messages with Notifications in Oracle Cloud Infrastructure (OCI)"
+metadata:
+  short-name: "oracle-cloud-notifications"
+  keywords:
+    - oracle-cloud
+    - oci
+    - notifications
+    - messaging
+  guide: https://docs.quarkiverse.io/quarkus-oracle-cloud/dev/notifications.html
+  categories:
+    - "cloud"
+    - "messaging"
+  status: "experimental"
+  config:
+    - "quarkus.oracle-cloud."
