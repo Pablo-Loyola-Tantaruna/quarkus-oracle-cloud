@@ -1,0 +1,16 @@
+name: Oracle Cloud Queue
+description: "Send and receive the messages of Queue in Oracle Cloud Infrastructure (OCI)"
+metadata:
+  short-name: "oracle-cloud-queue"
+  keywords:
+    - oracle-cloud
+    - oci
+    - queue
+    - messaging
+  guide: https://docs.quarkiverse.io/quarkus-oracle-cloud/dev/queue.html
+  categories:
+    - "cloud"
+    - "messaging"
+  status: "experimental"
+  config:
+    - "quarkus.oracle-cloud."

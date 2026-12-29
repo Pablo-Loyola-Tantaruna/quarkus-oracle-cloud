@@ -10,6 +10,7 @@ client of Quarkus.
 |---|---|
 | Object Storage | `quarkus-oracle-cloud-object-storage` |
 | Vault Secrets, also for the password of a datasource | `quarkus-oracle-cloud-secrets` |
+| Queue | `quarkus-oracle-cloud-queue` |
 
 The extension is experimental and nothing is released yet. It needs Quarkus 4 and Java 21
 or later.

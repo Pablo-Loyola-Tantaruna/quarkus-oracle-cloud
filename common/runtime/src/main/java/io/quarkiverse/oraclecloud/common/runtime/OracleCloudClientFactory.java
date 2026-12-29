@@ -41,19 +41,28 @@ public class OracleCloudClientFactory {
      */
     public <C extends BaseSyncClient> C create(RegionalClientBuilder<?, C> builder, String service, Optional<URI> endpoint,
             String endpointProperty, BiConsumer<C, String> setRegion) {
+        if (endpoint.isPresent()) {
+            return create(builder, endpoint.get());
+        }
         builder.httpProvider(httpProvider);
         C client = builder.build(authentication);
-        if (endpoint.isPresent()) {
-            client.setEndpoint(endpoint.get().toString());
-        } else {
-            config.region().ifPresent(region -> setRegion.accept(client, region));
-        }
+        config.region().ifPresent(region -> setRegion.accept(client, region));
         if (client.getEndpoint() == null) {
             client.close();
             throw new ConfigurationException(
                     "The region of " + service + " is not known. Set " + REGION + " or " + endpointProperty,
                     Set.of(REGION, endpointProperty));
         }
+        return client;
+    }
+
+    /**
+     * For a client that cannot use the address of the region.
+     */
+    public <C extends BaseSyncClient> C create(RegionalClientBuilder<?, C> builder, URI endpoint) {
+        builder.httpProvider(httpProvider);
+        C client = builder.build(authentication);
+        client.setEndpoint(endpoint.toString());
         return client;
     }
 }
