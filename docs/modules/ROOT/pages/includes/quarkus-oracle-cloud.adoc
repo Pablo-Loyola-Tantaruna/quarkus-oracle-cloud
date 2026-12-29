@@ -1,0 +1,336 @@
+[.configuration-legend]
+icon:lock[title=Fixed at build time] Configuration property fixed at build time - All other configuration properties are overridable at runtime
+[.configuration-reference.searchable, cols="80,.^10,.^10"]
+|===
+
+h|[.header-title]##Configuration property##
+h|Type
+h|Default
+
+a|icon:lock[title=Fixed at build time] [[quarkus-oracle-cloud_quarkus-oracle-cloud-devservices-enabled]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-devservices-enabled[`+++quarkus.oracle-cloud.devservices.enabled+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.devservices.enabled+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Whether the emulator is started when neither an endpoint nor credentials are configured.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_DEVSERVICES_ENABLED+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_DEVSERVICES_ENABLED+++`
+endif::add-copy-button-to-env-var[]
+--
+|boolean
+|`+++true+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-oracle-cloud_quarkus-oracle-cloud-devservices-image-name]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-devservices-image-name[`+++quarkus.oracle-cloud.devservices.image-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.devservices.image-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The image of the emulator.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_DEVSERVICES_IMAGE_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_DEVSERVICES_IMAGE_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++floci/floci-oci:0.9.1+++`
+
+a|icon:lock[title=Fixed at build time] [[quarkus-oracle-cloud_quarkus-oracle-cloud-devservices-container-env-environment-variable-name]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-devservices-container-env-environment-variable-name[`+++quarkus.oracle-cloud.devservices.container-env."environment-variable-name"+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.devservices.container-env."environment-variable-name"+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Environment variables of the container.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_DEVSERVICES_CONTAINER_ENV__ENVIRONMENT_VARIABLE_NAME_+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_DEVSERVICES_CONTAINER_ENV__ENVIRONMENT_VARIABLE_NAME_+++`
+endif::add-copy-button-to-env-var[]
+--
+|Map<String,String>
+|
+
+a|icon:lock[title=Fixed at build time] [[quarkus-oracle-cloud_quarkus-oracle-cloud-devservices-memory-limit]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-devservices-memory-limit[`+++quarkus.oracle-cloud.devservices.memory-limit+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.devservices.memory-limit+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The most memory that the container may use. There is no limit by default.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_DEVSERVICES_MEMORY_LIMIT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_DEVSERVICES_MEMORY_LIMIT+++`
+endif::add-copy-button-to-env-var[]
+--
+|MemorySize link:#memory-size-note-anchor-quarkus-oracle-cloud_quarkus-oracle-cloud[icon:question-circle[title=More information about the MemorySize format]]
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-region]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-region[`+++quarkus.oracle-cloud.region+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.region+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The identifier of the region, for example `us-ashburn-1`. It takes precedence over the region of the config file.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_REGION+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_REGION+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-tls-configuration-name]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-tls-configuration-name[`+++quarkus.oracle-cloud.tls-configuration-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.tls-configuration-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The name of the TLS configuration that the clients use, for example to trust a private certificate authority. By default they trust the certificate authorities of the JVM.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_TLS_CONFIGURATION_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_TLS_CONFIGURATION_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-proxy-configuration-name]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-proxy-configuration-name[`+++quarkus.oracle-cloud.proxy-configuration-name+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.proxy-configuration-name+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The name of the proxy configuration that the clients use. By default they use the one without a name, if there is one. `none` turns the proxy off.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_PROXY_CONFIGURATION_NAME+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_PROXY_CONFIGURATION_NAME+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-auth-type]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-auth-type[`+++quarkus.oracle-cloud.auth.type+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.auth.type+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+Where the credentials come from. There is no default, so that an application never uses the credentials of the machine without being told to. An application that has its own bean of the type `com.oracle.bmc.auth.BasicAuthenticationDetailsProvider` uses that one instead.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_AUTH_TYPE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_AUTH_TYPE+++`
+endif::add-copy-button-to-env-var[]
+--
+a|`config-file`, `api-key`, `instance-principal`, `resource-principal`
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-auth-config-file-path]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-auth-config-file-path[`+++quarkus.oracle-cloud.auth.config-file.path+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.auth.config-file.path+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The path of the file. By default the SDK looks for `~/.oci/config`.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_AUTH_CONFIG_FILE_PATH+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_AUTH_CONFIG_FILE_PATH+++`
+endif::add-copy-button-to-env-var[]
+--
+|path
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-auth-config-file-profile]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-auth-config-file-profile[`+++quarkus.oracle-cloud.auth.config-file.profile+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.auth.config-file.profile+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The profile to use.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_AUTH_CONFIG_FILE_PROFILE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_AUTH_CONFIG_FILE_PROFILE+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|`+++DEFAULT+++`
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-tenant-id]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-tenant-id[`+++quarkus.oracle-cloud.auth.api-key.tenant-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.auth.api-key.tenant-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The OCID of the tenancy.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_TENANT_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_TENANT_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-user-id]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-user-id[`+++quarkus.oracle-cloud.auth.api-key.user-id+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.auth.api-key.user-id+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The OCID of the user that owns the API key.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_USER_ID+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_USER_ID+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-fingerprint]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-fingerprint[`+++quarkus.oracle-cloud.auth.api-key.fingerprint+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.auth.api-key.fingerprint+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The fingerprint of the API key.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_FINGERPRINT+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_FINGERPRINT+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-private-key]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-private-key[`+++quarkus.oracle-cloud.auth.api-key.private-key+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.auth.api-key.private-key+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The private key, in the PEM format. It must not be encrypted. Either this or `private-key-file` is required.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_PRIVATE_KEY+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_PRIVATE_KEY+++`
+endif::add-copy-button-to-env-var[]
+--
+|string
+|
+
+a| [[quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-private-key-file]] [.property-path]##link:#quarkus-oracle-cloud_quarkus-oracle-cloud-auth-api-key-private-key-file[`+++quarkus.oracle-cloud.auth.api-key.private-key-file+++`]##
+ifdef::add-copy-button-to-config-props[]
+config_property_copy_button:+++quarkus.oracle-cloud.auth.api-key.private-key-file+++[]
+endif::add-copy-button-to-config-props[]
+
+
+[.description]
+--
+The PEM file with the private key. It must not be encrypted.
+
+
+ifdef::add-copy-button-to-env-var[]
+Environment variable: env_var_with_copy_button:+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_PRIVATE_KEY_FILE+++[]
+endif::add-copy-button-to-env-var[]
+ifndef::add-copy-button-to-env-var[]
+Environment variable: `+++QUARKUS_ORACLE_CLOUD_AUTH_API_KEY_PRIVATE_KEY_FILE+++`
+endif::add-copy-button-to-env-var[]
+--
+|path
+|
+
+|===
+
+ifndef::no-memory-size-note[]
+[NOTE]
+[id=memory-size-note-anchor-quarkus-oracle-cloud_quarkus-oracle-cloud]
+.About the MemorySize format
+====
+A size configuration option recognizes strings in this format (shown as a regular expression): `[0-9]+[KkMmGgTtPpEeZzYy]?`.
+
+If no suffix is given, assume bytes.
+====
+endif::no-memory-size-note[]

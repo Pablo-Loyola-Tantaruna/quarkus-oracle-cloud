@@ -2,11 +2,30 @@
 
 Use the services of Oracle Cloud Infrastructure (OCI) in Quarkus applications, with the OCI Java SDK.
 
-The HTTP clients that come with the SDK are based on Jersey, which conflicts with the REST client of Quarkus. The extension
-in `http-client-vertx` sends the requests with Vert.x instead.
+The first service is Object Storage: the application injects the client of the SDK, and an emulator starts in dev mode
+and in tests, so no OCI account is needed to develop. The SDK sends its requests with Vert.x instead of Jersey, so it also
+works in an application that uses the REST client of Quarkus.
 
-The project is experimental and nothing is released yet. It needs Quarkus 4 and Java 21
+The extension is experimental and nothing is released yet. It needs Quarkus 4 and Java 21
 or later.
+
+## Usage
+
+```xml
+<dependency>
+    <groupId>io.quarkiverse.oraclecloud</groupId>
+    <artifactId>quarkus-oracle-cloud-object-storage</artifactId>
+    <version>${quarkus-oracle-cloud.version}</version>
+</dependency>
+```
+
+```java
+@Inject
+ObjectStorageClient client;
+```
+
+The [documentation](docs/modules/ROOT/pages/index.adoc) has the configuration, the Dev Services and what is not supported
+yet.
 
 ## Build
 
@@ -14,7 +33,7 @@ or later.
 mvn install
 ```
 
-It needs Java 21 or later and Maven.
+It needs Java 21 or later, Maven and a container runtime.
 
 ## License
 

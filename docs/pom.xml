@@ -11,6 +11,22 @@
     <artifactId>quarkus-oracle-cloud-docs</artifactId>
     <name>Quarkus Oracle Cloud - Documentation</name>
 
+    <dependencies>
+        <!-- Make sure the doc is built after the other artifacts -->
+        <dependency>
+            <groupId>io.quarkiverse.oraclecloud</groupId>
+            <artifactId>quarkus-oracle-cloud-object-storage-deployment</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+
     <build>
         <sourceDirectory>modules/ROOT/examples</sourceDirectory>
         <plugins>
