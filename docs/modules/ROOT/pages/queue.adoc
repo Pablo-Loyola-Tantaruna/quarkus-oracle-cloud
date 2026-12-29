@@ -1,0 +1,76 @@
+= Queue
+
+include::./includes/attributes.adoc[]
+
+Add the extension to the application:
+
+[source,xml,subs=attributes+]
+----
+<dependency>
+    <groupId>io.quarkiverse.oraclecloud</groupId>
+    <artifactId>quarkus-oracle-cloud-queue</artifactId>
+    <version>{project-version}</version>
+</dependency>
+----
+
+Then inject the client of the SDK that sends and receives messages:
+
+[source,java]
+----
+@Inject
+QueueClient client;
+
+void send(String queueId, String content) {
+    client.putMessages(PutMessagesRequest.builder().queueId(queueId)
+            .putMessagesDetails(PutMessagesDetails.builder()
+                    .messages(List.of(PutMessagesDetailsEntry.builder().content(content).build())).build())
+            .build());
+}
+
+void receive(String queueId) {
+    List<GetMessage> messages = client.getMessages(GetMessagesRequest.builder().queueId(queueId).build())
+            .getGetMessages().getMessages();
+    for (GetMessage message : messages) {
+        process(message.getContent());
+        client.deleteMessage(DeleteMessageRequest.builder().queueId(queueId)
+                .messageReceipt(message.getReceipt()).build());
+    }
+}
+----
+
+A message that is not deleted becomes visible again after a while.
+
+[[messages-endpoint]]
+== The messages endpoint
+
+OCI accepts the messages of a queue only at the messages endpoint of that queue, which is not the URL of the region. The
+details of the queue show it in the console of OCI:
+
+[source,properties]
+----
+%prod.quarkus.oracle-cloud.queue.messages-endpoint=https://cell-1.queue.messaging.us-ashburn-1.oci.oraclecloud.com
+----
+
+An application that injects `QueueClient` does not start without it. For queues with another messages endpoint, build one more
+client as in xref:index.adoc#other-services[Other services of OCI], with `endpoint` instead of the region.
+
+== Managing queues
+
+To create, change and delete queues, inject `QueueAdminClient`. It uses the xref:index.adoc#authentication[region], or
+`quarkus.oracle-cloud.queue.endpoint-override`. Creating a queue takes a moment, and the work request tells when it is ready
+and which OCID it has.
+
+== Dev Services
+
+In dev mode and in tests both clients are connected to an emulator, see xref:index.adoc#dev-services[Dev Services]. It has no
+queues at first.
+
+NOTE: The emulator returns `http://localhost:4599` as the messages endpoint of every queue, which is not the port that it
+has on your machine. Use the injected client, which has the right address for all the queues of the emulator.
+
+`quarkus.oracle-cloud.queue.enabled=false`, read at build time, turns the extension off.
+
+[[configuration]]
+== Configuration
+
+include::includes/quarkus-oracle-cloud-queue.adoc[leveloffset=+1, opts=optional]
