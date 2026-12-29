@@ -6,3 +6,20 @@ Use the services of Oracle Cloud Infrastructure (OCI) in Quarkus applications, w
 https://github.com/oracle/oci-java-sdk[OCI Java SDK].
 
 The project is experimental and has no extension yet. It needs Quarkus 4 and Java 21 or later.
+
+[[http-client]]
+== The HTTP client
+
+The HTTP clients that come with the SDK are based on Jersey, which conflicts with the REST client of Quarkus. The extension
+`quarkus-oracle-cloud-http-client-vertx` sends the requests with the Vert.x instance of the application, so Jersey, HK2 and
+Apache HttpClient 4 are not needed. The SDK finds it by itself.
+
+* A blocking client cannot be called on an event loop thread. It fails with a message instead of blocking the thread.
+* Request and response bodies are streamed. The SDK itself still buffers a request body in memory when a retry is
+configured, which is the default, and the stream is neither a `FileInputStream` nor able to rewind. Pass
+`RetryConfiguration.NO_RETRY_CONFIGURATION` in the request to avoid it.
+* A client has up to 50 connections, or `maxAsyncThreads` of its `ClientConfiguration`. A response whose stream is still open
+keeps one. The connection timeout includes the wait for a free connection.
+* For the TLS options of Vert.x, such as client certificates, give the builder of the client a
+`new VertxHttpProvider(vertx, options -> ...)`. The `KEY_STORE`, `SSL_CONTEXT` and `HOSTNAME_VERIFIER` properties of the SDK
+are not supported, and setting one of them fails.
