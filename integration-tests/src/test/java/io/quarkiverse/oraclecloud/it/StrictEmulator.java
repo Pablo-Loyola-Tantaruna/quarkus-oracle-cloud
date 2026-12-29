@@ -31,6 +31,7 @@ public class StrictEmulator implements QuarkusTestResourceLifecycleManager {
         return Map.of(
                 "compartment-id", profile.getTenancy(),
                 "quarkus.oracle-cloud.object-storage.endpoint-override", container.getEndpoint(),
+                "quarkus.oracle-cloud.secrets.endpoint-override", container.getEndpoint(),
                 "quarkus.oracle-cloud.auth.type", "config-file",
                 "quarkus.oracle-cloud.auth.config-file.path", profile.writeConfigFile().toString());
     }

@@ -7,7 +7,22 @@ https://github.com/oracle/oci-java-sdk[OCI Java SDK].
 
 The extension is experimental. It needs Quarkus 4 and Java 21 or later.
 
-* xref:object-storage.adoc[Object Storage] is the first service.
+* xref:object-storage.adoc[Object Storage]
+* xref:secrets.adoc[Vault Secrets], also for the password of a datasource
+
+An application that uses more than one of them can import the BOM, which has the versions of the extensions and of the OCI
+Java SDK:
+
+[source,xml,subs=attributes+]
+----
+<dependency>
+    <groupId>io.quarkiverse.oraclecloud</groupId>
+    <artifactId>quarkus-oracle-cloud-bom</artifactId>
+    <version>{project-version}</version>
+    <type>pom</type>
+    <scope>import</scope>
+</dependency>
+----
 
 [[authentication]]
 == Region and authentication
@@ -110,24 +125,24 @@ not use them.
 [[other-services]]
 == Other services of OCI
 
-A service without an extension can be used with the client of the SDK. This one reads secrets, and needs the dependency
-`com.oracle.oci.sdk:oci-java-sdk-secrets` in the version of the SDK that the extension uses:
+A service without an extension can be used with the client of the SDK. This one creates and changes secrets, and needs the
+dependency `com.oracle.oci.sdk:oci-java-sdk-vault`. The BOM has its version.
 
 [source,java]
 ----
 @Singleton
-public class SecretsProducer {
+public class VaultsProducer {
 
     @Produces
     @Singleton
-    SecretsClient client(BasicAuthenticationDetailsProvider authentication, HttpProvider httpProvider,
+    VaultsClient client(BasicAuthenticationDetailsProvider authentication, HttpProvider httpProvider,
             @ConfigProperty(name = "quarkus.oracle-cloud.region") String region) {
-        SecretsClient client = SecretsClient.builder().httpProvider(httpProvider).build(authentication);
+        VaultsClient client = VaultsClient.builder().httpProvider(httpProvider).build(authentication);
         client.setRegion(region);
         return client;
     }
 
-    void close(@Disposes SecretsClient client) {
+    void close(@Disposes VaultsClient client) {
         client.close();
     }
 }
@@ -138,7 +153,7 @@ extension, and only the clients of those are connected to it.
 
 == Not supported yet
 
-* Injectable clients for services other than Object Storage, and injectable asynchronous clients
+* Injectable clients for other services, and injectable asynchronous clients
 * Encrypted private keys with the `api-key` authentication
 * Native executables. The build fails, because the SDK leaves out a part of Jackson 2 that GraalVM looks for
 * Dev Services that applications share, or with a fixed port

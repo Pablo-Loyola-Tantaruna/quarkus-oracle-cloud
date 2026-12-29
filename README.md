@@ -2,9 +2,14 @@
 
 Use the services of Oracle Cloud Infrastructure (OCI) in Quarkus applications, with the OCI Java SDK.
 
-The first service is Object Storage: the application injects the client of the SDK, and an emulator starts in dev mode
-and in tests, so no OCI account is needed to develop. The SDK sends its requests with Vert.x instead of Jersey, so it also
-works in an application that uses the REST client of Quarkus.
+The application injects the client of the SDK, and an emulator starts in dev mode and in tests, so no OCI account is needed
+to develop. The SDK sends its requests with Vert.x instead of Jersey, so it also works in an application that uses the REST
+client of Quarkus.
+
+| Service | Extension |
+|---|---|
+| Object Storage | `quarkus-oracle-cloud-object-storage` |
+| Vault Secrets, also for the password of a datasource | `quarkus-oracle-cloud-secrets` |
 
 The extension is experimental and nothing is released yet. It needs Quarkus 4 and Java 21
 or later.

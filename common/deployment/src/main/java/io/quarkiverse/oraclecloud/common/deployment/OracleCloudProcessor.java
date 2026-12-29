@@ -9,6 +9,7 @@ import org.jboss.jandex.DotName;
 
 import io.quarkiverse.oraclecloud.common.runtime.AuthenticationProducer;
 import io.quarkiverse.oraclecloud.common.runtime.HttpProviderProducer;
+import io.quarkiverse.oraclecloud.common.runtime.OracleCloudClientFactory;
 import io.quarkiverse.oraclecloud.common.runtime.OracleCloudClientRecorder;
 import io.quarkus.arc.deployment.AdditionalBeanBuildItem;
 import io.quarkus.arc.deployment.BeanContainerBuildItem;
@@ -27,7 +28,8 @@ class OracleCloudProcessor {
 
     @BuildStep
     AdditionalBeanBuildItem producers() {
-        return new AdditionalBeanBuildItem(AuthenticationProducer.class, HttpProviderProducer.class);
+        return new AdditionalBeanBuildItem(AuthenticationProducer.class, HttpProviderProducer.class,
+                OracleCloudClientFactory.class);
     }
 
     /**
